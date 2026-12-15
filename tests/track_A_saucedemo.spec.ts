@@ -21,24 +21,19 @@ test.describe("Login", () => {
   //Locked user cannot log in and sees correct error message
   test("locked user sees error message", async ({ page }) => {
     await loginPage.login("locked_out_user", "secret_sauce");
-    await expect(page.getByRole('heading', { name: 'Epic sadface: Sorry, this user has been locked out.' })).toBeVisible();
-  });
+    await expect(loginPage.errorMessage).toHaveText("Epic sadface: Sorry, this user has been locked out.");
 
   //Wrong password shows error message
   test("wrong password shows error message", async ({ page }) => {
     await loginPage.login("standard_user", "wrong_password");
     await expect(
-    page.getByRole("heading", { name: "Epic sadface: Username and password do not match" })
-    ) .toBeVisible();
-  });
+    await expect(loginPage.errorMessage).toContainText("Epic sadface: Username and password do not match");
 
   //Empty username shows validation error
   test("empty username shows validation error", async ({ page }) => {
     await loginPage.login("", "secret_sauce");
     await expect(
-    page.getByRole("heading", { name: "Epic sadface: Username is required" })
-    ).toBeVisible();
-  });
+      await expect(page.getByRole('heading', { name: 'Error: First Name is required' })).toBeVisible();
 });
 
 test.describe("Cart", () => {
@@ -144,7 +139,7 @@ test.describe("Checkout", () => {
   await checkoutPage.fillInfo("", "Doe", "12345");
   await checkoutPage.clickContinue();
 
-  await expect(page.getByRole('heading', { name: 'Error: First Name is required' })).toBeVisible();
+  await expect(checkoutPage.errorMessage).toHaveText("Error: First Name is required");
 
 });
 
