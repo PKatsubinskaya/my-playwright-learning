@@ -1,3 +1,7 @@
+![Playwright Tests](https://github.com/PKatsubinskaya/my-playwright-learning/actions/workflows/playwright.yml/badge.svg)
+
+Final project of a 6-week Playwright course: an end-to-end test suite in TypeScript for the SauceDemo demo shop, built with the Page Object Model and run in GitHub Actions on every push and pull request.
+
 # Track A — Saucedemo Playwright Test Suite
 
 ## Test target
