@@ -18,24 +18,24 @@ test.describe("Login", () => {
     await expect(page).toHaveURL(/inventory/);
   });
 
-  //Locked user cannot log in and sees correct error message
-  test("locked user sees error message", async ({ page }) => {
+    //Locked user cannot log in and sees correct error message
+  test("locked user sees error message", async () => {
     await loginPage.login("locked_out_user", "secret_sauce");
     await expect(loginPage.errorMessage).toHaveText("Epic sadface: Sorry, this user has been locked out.");
+  });
 
   //Wrong password shows error message
-  test("wrong password shows error message", async ({ page }) => {
+  test("wrong password shows error message", async () => {
     await loginPage.login("standard_user", "wrong_password");
-    await expect(
     await expect(loginPage.errorMessage).toContainText("Epic sadface: Username and password do not match");
+  });
 
   //Empty username shows validation error
-  test("empty username shows validation error", async ({ page }) => {
+  test("empty username shows validation error", async () => {
     await loginPage.login("", "secret_sauce");
-    await expect(
-      await expect(page.getByRole('heading', { name: 'Error: First Name is required' })).toBeVisible();
+    await expect(loginPage.errorMessage).toHaveText("Epic sadface: Username is required");
+  });
 });
-
 test.describe("Cart", () => {
   let loginPage: LoginPage;
   let inventoryPage: InventoryPage;
